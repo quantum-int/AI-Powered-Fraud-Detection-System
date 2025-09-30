@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Fraud Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-text">
+                <h1>AI-Powered Fraud Detection System</h1>
+                <p class="subtitle">Real-Time Transaction Monitoring & Analysis</p>
+            </div>
+            <div class="header-controls">
+                <div class="status-indicator">
+                    <div class="status-dot active"></div>
+                    <span>System Online</span>
+                </div>
+                <div class="datetime-display" id="datetime">
+                    Tuesday, Sep 30, 2025 4:00 PM IST
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- KPI Cards Section -->
+        <section class="kpi-section">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">📊</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value">45,234</div>
+                        <div class="kpi-label">Total Transactions Today</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">⚠️</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value">387 <span class="kpi-percentage">(0.86%)</span></div>
+                        <div class="kpi-label">Fraud Detected</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">🎯</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value">94.35%</div>
+                        <div class="kpi-label">System Accuracy</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">📈</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value">23.7%</div>
+                        <div class="kpi-label">Average Risk Score</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">⚡</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value">0.23s</div>
+                        <div class="kpi-label">Processing Speed (avg)</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">💰</div>
+                    <div class="kpi-content">
+                        <div class="kpi-value">$2,847,500</div>
+                        <div class="kpi-label">Money Saved Today</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="charts-row">
+                <div class="chart-container large">
+                    <div class="chart-header">
+                        <h3>Transaction Volume & Fraud Detection</h3>
+                        <div class="chart-controls">
+                            <select class="time-range-selector" id="timeRange">
+                                <option value="24h">Last 24 Hours</option>
+                                <option value="7d">Last 7 Days</option>
+                                <option value="30d">Last 30 Days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper" style="position: relative; height: 300px;">
+                        <canvas id="volumeChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Risk Score Distribution</h3>
+                    </div>
+                    <div class="chart-wrapper" style="position: relative; height: 250px;">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-row">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Fraud by Transaction Type</h3>
+                    </div>
+                    <div class="chart-wrapper" style="position: relative; height: 250px;">
+                        <canvas id="fraudTypeChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Live Transaction Stream</h3>
+                    </div>
+                    <div class="transaction-stream" id="transactionStream">
+                        <!-- Live transactions will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alerts Section -->
+        <section class="alerts-section">
+            <div class="section-header">
+                <h2>Recent Fraud Alerts</h2>
+                <div class="alert-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="critical">Critical</button>
+                    <button class="filter-btn" data-filter="high">High</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                </div>
+            </div>
+            <div class="alerts-container" id="alertsContainer">
+                <!-- Alerts will be populated here -->
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="analytics-section">
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Model Performance Trends</h3>
+                    <div class="chart-wrapper" style="position: relative; height: 200px;">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h3>Business Impact Analysis</h3>
+                    <div class="impact-metrics">
+                        <div class="impact-item">
+                            <span class="impact-label">Prevented Losses (Today)</span>
+                            <span class="impact-value">$2,847,500</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-label">False Positive Rate</span>
+                            <span class="impact-value">2.1%</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-label">Detection Latency</span>
+                            <span class="impact-value">0.23s</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-label">Cost Savings (Monthly)</span>
+                            <span class="impact-value">$87.2M</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Transaction Detail Modal -->
+    <div class="modal hidden" id="transactionModal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Transaction Details</h3>
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Transaction details will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" id="modalCancel">Close</button>
+                <button class="btn btn--primary" id="modalAction">Take Action</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto-refresh indicator -->
+    <div class="refresh-indicator" id="refreshIndicator">
+        <div class="refresh-dot"></div>
+        <span>Auto-refreshing...</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
